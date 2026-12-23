@@ -19,6 +19,20 @@ test.describe("publicación V2 en escritorio", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
+  test("la portada para compartir se exporta como PNG con las dimensiones anunciadas", async ({ page }) => {
+    await page.goto("/");
+    const imagePath = "/portada-observatorio.png";
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(selector)).toHaveAttribute("content", `https://ddev1822.github.io/Conflictos_Mineros${imagePath}`);
+    }
+    const response = await page.request.get(imagePath);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("image/png");
+    const png = await response.body();
+    expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 627]);
+  });
+
   test("carga la capa visual editorial sin imágenes rotas", async ({ page }) => {
     const brokenMultimediaResponses: string[] = [];
     page.on("response", (response) => {

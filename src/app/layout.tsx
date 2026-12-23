@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: "Base académica navegable de conflictos, normas, actores, territorios y alternativas de política pública.",
     images: [
       {
-        url: "/Conflictos_Mineros/opengraph-image",
+        url: "/Conflictos_Mineros/portada-observatorio.png",
         width: 1200,
         height: 627,
         alt: "Observatorio Académico de Conflictos Mineros del Perú",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Observatorio de Conflictos Mineros del Perú",
     description: "Análisis académico, territorial y relacional de los conflictos mineros del Perú.",
-    images: ["/Conflictos_Mineros/opengraph-image"],
+    images: ["/Conflictos_Mineros/portada-observatorio.png"],
   },
 };
 

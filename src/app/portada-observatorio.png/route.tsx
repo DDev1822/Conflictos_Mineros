@@ -1,13 +1,25 @@
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
+import { loadObservatoryData } from "@/lib/content";
+import { getLatestPublicMiningCut } from "@/lib/mining-classification";
 
-export const alt = "Observatorio Académico de Conflictos Mineros del Perú";
-export const size = { width: 1200, height: 627 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
 
-const backgroundUrl =
-  "https://ddev1822.github.io/Conflictos_Mineros/multimedia/backgrounds/portada-dialogo-territorial.webp";
-
-export default function OpenGraphImage() {
+export async function GET() {
+  const size = { width: 1200, height: 627 };
+  const data = loadObservatoryData();
+  const { selection } = getLatestPublicMiningCut(data);
+  if (!selection) throw new Error("Falta el corte público de conflictos sociales mineros");
+  const [reinfo] = [...data.reinfoTerritorialSnapshots].sort((a, b) => b.cutoffDate.localeCompare(a.cutoffDate));
+  const format = new Intl.NumberFormat("es-PE").format;
+  const date = reinfo.cutoffDate.split("-").reverse().join("/");
+  // Renderizar el fondo local en un formato compatible con ImageResponse durante la exportación.
+  const background = await sharp(path.join(process.cwd(), "public/multimedia/backgrounds/portada-dialogo-territorial.webp"))
+    .resize(size.width, size.height)
+    .png()
+    .toBuffer();
+  const backgroundUrl = `data:image/png;base64,${background.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -22,27 +34,25 @@ export default function OpenGraphImage() {
           fontFamily: "Arial, sans-serif",
         }}
       >
-        <img
-          src={backgroundUrl}
-          alt=""
-          width={1200}
-          height={627}
+        <div
           style={{
             position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
+            top: 0,
+            left: 0,
+            ...size,
+            backgroundImage: `url(${backgroundUrl})`,
           }}
         />
 
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 0,
+            ...size,
             display: "flex",
-            background:
-              "linear-gradient(90deg, rgba(4,35,50,0.98) 0%, rgba(4,35,50,0.93) 40%, rgba(4,35,50,0.42) 70%, rgba(4,35,50,0.18) 100%)",
+            backgroundImage:
+              "linear-gradient(90deg, rgba(4,35,50,0.98) 0%, rgba(4,35,50,0.93) 40%, rgba(4,35,50,0.72) 62%, rgba(4,35,50,0.12) 100%)",
           }}
         />
 
@@ -105,9 +115,9 @@ export default function OpenGraphImage() {
 
           <div style={{ display: "flex", gap: 12 }}>
             {[
-              ["CONFLICTOS SOCIALES MINEROS", "61", "casos registrados"],
-              ["REINFO Y FORMALIZACIÓN", "24,669", "inscripciones vigentes"],
-              ["MADRE DE DIOS", "135,939 ha", "pérdida regional acumulada"],
+              ["CONFLICTOS SOCIALES MINEROS", format(selection.totalRegistered), "casos registrados"],
+              ["REINFO Y LEY MAPE", format(reinfo.totalRegistered), `inscripciones vigentes al ${date}`],
+              ["MADRE DE DIOS", `${format(data.madreDiosDevastation.documentedTotal.hectares)} ha`, "pérdida regional acumulada"],
             ].map(([label, value, caption]) => (
               <div
                 key={label}
