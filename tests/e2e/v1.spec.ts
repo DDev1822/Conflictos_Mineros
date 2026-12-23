@@ -285,7 +285,8 @@ test.describe("publicación V2 en escritorio", () => {
       await page.goto("/explorar");
       await page.getByLabel("Tipo de entidad").selectOption(tipo);
       await page.locator(`.result-list a[href$="#${ancla}"]`).first().click();
-      await expect(page).toHaveURL(new RegExp(`/metodologia/?#${ancla}$`));
+      // La primera navegación también compila Metodología en el servidor de desarrollo.
+      await page.waitForURL(new RegExp(`/metodologia/?#${ancla}$`), { timeout: 15_000 });
       const destino = page.locator(`#${ancla}`);
       await expect(destino).toContainText(contenido);
       await expect(destino).toBeInViewport();
@@ -578,6 +579,20 @@ test.describe("publicación V2 en tableta", () => {
 
 test.describe("publicación V2 móvil", () => {
   test.use({ viewport: { width: 390, height: 844 } });
+
+  test("Biblioteca mantiene las 37 fichas dentro de la columna en pantallas estrechas", async ({ page }) => {
+    await page.goto("/biblioteca");
+    await expect(page.locator(".library-card")).toHaveCount(37);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 412]) {
+      await page.setViewportSize({ width, height: 844 });
+      const sizes = await page.locator(".library-grid").evaluate((grid) => ({
+        documentWidth: document.documentElement.scrollWidth,
+        excess: grid.scrollWidth - grid.clientWidth,
+      }));
+      expect(sizes).toEqual({ documentWidth: width, excess: 0 });
+    }
+  });
 
   test("menú móvil funcional, panel sin scroll interno y sin overflow horizontal", async ({ page }) => {
     await page.goto("/mapa");
