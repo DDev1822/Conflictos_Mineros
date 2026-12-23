@@ -1,6 +1,6 @@
 matrixId: institutional-mechanisms
 status: canonicalized
-cutoffDate: 2026-07-27
+cutoffDate: 2026-12-22
 canonicalStatus: canonical-data
 purpose: >
   Convertir la lectura comparativa de mecanismos institucionales en datos
@@ -263,7 +263,13 @@ entries:
     primaryDocumentExamples:
       - sourceId: minem-reinfo-vigente-corte-2026-06-18
         status: canonical-source
-        locator: REINFO vigente, registros agregados.
+        locator: REINFO, inscripciones vigentes por departamento al 18 de junio de 2026.
+      - sourceId: minem-reinfo-vigente-corte-2026-12-22
+        status: canonical-source
+        locator: REINFO, inscripciones vigentes por departamento al 22 de diciembre de 2026.
+      - sourceId: peruano-ley-32757
+        status: canonical-source
+        locator: Ley 32757, artículos 5 y 12 y disposiciones transitorias primera, segunda y quinta.
       - sourceId: minem-cpim-2026
         status: canonical-source
         locator: Cartera de Proyectos de Inversión Minera 2026.
@@ -274,7 +280,7 @@ entries:
     obligationOrDecision: Reportar estado, conteos, registros, cartera o conflictividad.
     status: Usado en reportes territoriales; requiere cautela de agregación.
     followUpEvidence: Fecha de corte, metodología, definición de unidad y locador exacto.
-    editorialRisk: Convertir registro agregado en actividad verificada en campo.
+    editorialRisk: Confundir inscripciones agregadas con minas activas, autorizaciones o acceso ya acreditado a la adecuación de 2027.
     scopeQuestion: ¿Qué valor probatorio tiene cada registro frente a actividad real o conflicto vivo?
     relationshipUse: Nodo de estado administrativo, monitoreo y datos territoriales.
 

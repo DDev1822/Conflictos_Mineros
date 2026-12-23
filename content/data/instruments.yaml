@@ -1,3 +1,17 @@
+- id: ley-32757
+  title: Ley de la Pequeña Minería y Minería Artesanal
+  number: Ley N.º 32757
+  authority: Congreso de la República
+  publishedAt: 2026-12-18
+  effectiveFrom: 2026-12-19
+  status: documented
+  documentaryStatus: source-reviewed
+  relevantArticles: [Arts. 5 y 12, Arts. 8 y 19, Finales segunda y tercera, Transitorias primera a sétima, Derogatoria única]
+  issueIds: [formalizacion-mape, competencias-estado, fiscalizacion-ambiental]
+  sourceIds: [peruano-ley-32757, congreso-ley-32757-pdf]
+  relatedInstrumentIds: [ds-014-1992-em, ds-018-2017-em]
+  lastCheckedAt: 2026-12-22
+  verificationNotes: Lectura documental de la publicación. Fecha general según el artículo 109 de la Constitución. Los plazos de adecuación y transferencia son específicos. Pendientes la consolidación reglamentaria y la revisión jurídica especializada.
 - id: ds-014-1992-em
   title: Texto Único Ordenado de la Ley General de Minería
   number: D.S. N.º 014-92-EM

@@ -492,7 +492,7 @@ export function MapExplorer({ cases, territories, socialConflictSnapshot, social
           <legend>Registro administrativo separado</legend>
           <label className="map-layer-toggle" data-layer-toggle="reinfo">
             <input type="checkbox" checked={showReinfo} onChange={(event) => setShowReinfo(event.target.checked)} />
-            <span><strong>Inscripciones REINFO</strong><small>Registros vigentes agregados por departamento; no son conflictos sociales ni ubicaciones de actividad</small></span>
+            <span><strong>Inscripciones REINFO</strong><small>Vigentes al {fullDateLabel(reinfoSnapshot.cutoffDate)} por ámbito territorial. Los puntos no ubican labores mineras.</small></span>
           </label>
           <Link className="map-jump-link" href="/reinfo">Abrir página REINFO / MAPE</Link>
         </fieldset>
@@ -795,7 +795,7 @@ export function MapExplorer({ cases, territories, socialConflictSnapshot, social
                   <p>REINFO vigente</p>
                   <strong>{region.name}</strong>
                   <dl><div><dt>Inscripciones</dt><dd>{region.count.toLocaleString("es-PE")}</dd></div></dl>
-                  <small>Inscripciones vigentes agregadas por departamento.</small>
+                  <small>Vigentes al {fullDateLabel(reinfoSnapshot.cutoffDate)}. Punto de referencia territorial. No determina el acceso a la adecuación de 2027.</small>
                   <a className="map-popup-link" href={REINFO_URL} target="_blank" rel="noreferrer">Consultar REINFO oficial <ArrowSquareOut size={13} aria-hidden="true" /></a>
                 </div>
               </Popup>

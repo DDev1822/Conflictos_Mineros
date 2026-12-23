@@ -28,11 +28,11 @@ export default function HomePage() {
   const latestReinfo = [...data.reinfoTerritorialSnapshots].sort((a, b) => b.cutoffDate.localeCompare(a.cutoffDate))[0];
   const publicCases = data.cases.filter(isPublishedSocialMiningCase);
   const frontSignals = data.criticalSignals.filter((signal) =>
-    ["pataz-secuestro-asesinato-2025", "madre-dios-deforestacion-2026", "reinfo-formalizacion-2-4-2025"].includes(signal.id),
+    ["pataz-secuestro-asesinato-2025", "madre-dios-deforestacion-2026", "reinfo-ley-32757"].includes(signal.id),
   );
   const conflictSource = data.sources.find((source) => source.id === snapshot.sourceId);
-  const reinfoSource = data.sources.find((source) => source.id === "minem-reinfo-vigente-corte-2026-06-18");
-  const reinfoPerformanceSource = data.sources.find((source) => source.id === "pcm-reinfo-formalizacion-2025");
+  const reinfoSource = data.sources.find((source) => source.id === latestReinfo.sourceId);
+  const reinfoLaw = data.sources.find((source) => source.id === "peruano-ley-32757");
   const forestSource = data.sources.find((source) => source.id === data.madreDiosDevastation.documentedTotal.sourceId);
   const recentForestSource = data.sources.find((source) => source.id === data.madreDiosDevastation.recentRate.sourceId);
   const footballPitchEquivalent = Math.round(
@@ -62,14 +62,14 @@ export default function HomePage() {
             {conflictSource && <a href={conflictSource.url} target="_blank" rel="noreferrer">Defensoría del Pueblo · Reporte {snapshot.reportNumber}</a>}
           </article>
           <article className="hero-stat-block" data-topic="reinfo">
-            <p>REINFO y formalización</p>
+            <p>REINFO y Ley MAPE</p>
             <div className="hero-stat-values">
-              <div><strong>{numberFormatter.format(latestReinfo.totalRegistered)}</strong><span>inscripciones vigentes</span></div>
-              <div><strong>2,4%</strong><span>formalización acumulada informada sobre más de 84.000 inscripciones</span></div>
+              <div><strong>{numberFormatter.format(latestReinfo.totalRegistered)}</strong><span>inscripciones vigentes al {latestReinfo.cutoffDate.split("-").reverse().join("/")}</span></div>
+              <div><strong>2027</strong><span>adecuación solo para vigentes al 31/12/2026</span></div>
             </div>
             <div className="hero-stat-links">
-              {reinfoSource && <a href={reinfoSource.url} target="_blank" rel="noreferrer">MINEM · corte vigente</a>}
-              {reinfoPerformanceSource && <a href={reinfoPerformanceSource.url} target="_blank" rel="noreferrer">PCM · resultado acumulado</a>}
+              {reinfoSource && <a href={reinfoSource.url} target="_blank" rel="noreferrer">MINEM · consulta</a>}
+              {reinfoLaw && <a href={reinfoLaw.url} target="_blank" rel="noreferrer">Ley 32757</a>}
             </div>
           </article>
           <article className="hero-stat-block" data-topic="madre-de-dios">
@@ -131,7 +131,7 @@ export default function HomePage() {
           <Link href="/explorar"><CirclesThreePlus size={29} /><h3>Sistema de relaciones</h3><p>Conecta casos, territorios, normas, actores, REINFO y controles estatales.</p></Link>
           <Link href="/conflictos"><BookOpenText size={29} /><h3>Casos hito</h3><p>{publicCases.length} historias desarrolladas sobre disputas que cambiaron la minería peruana.</p></Link>
           <Link href="/mapa"><MapTrifold size={29} /><h3>Mapa nacional</h3><p>Compara conflictos, minería ilegal e informal, REINFO, plantas, exploración y concesiones.</p></Link>
-          <Link href="/reinfo"><FileText size={29} /><h3>REINFO</h3><p>Compara inscripciones vigentes, concentración regional, exclusiones y resultados de formalización.</p></Link>
+          <Link href="/reinfo"><FileText size={29} /><h3>REINFO y Ley MAPE</h3><p>Consulta quién accede a la adecuación de 2027 y compara inscripciones vigentes por departamento.</p></Link>
           <Link href="/pataz"><ShieldWarning size={29} /><h3>Pataz</h3><p>Violencia, socavones, explosivos, camiones, plantas de procesamiento y respuesta estatal.</p></Link>
           <Link href="/madre-de-dios"><TreeEvergreen size={29} /><h3>Madre de Dios</h3><p>Deforestación, mercurio, salud, Tambopata y control ambiental.</p></Link>
           <Link href="/oro-ilegal"><Coins size={29} /><h3>Oro ilegal</h3><p>Cómo el mineral pasa de la extracción al transporte, procesamiento y mercado.</p></Link>

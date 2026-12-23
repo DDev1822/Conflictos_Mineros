@@ -1,3 +1,17 @@
+- id: legal-ley-32757
+  instrumentId: ley-32757
+  primaryTextSourceId: peruano-ley-32757
+  regulationSourceIds: []
+  amendmentSourceIds: []
+  scopeQuestions:
+    - ¿Cómo acreditar el estado de la inscripción al 31 de diciembre de 2026 y la validación de las coordenadas?
+    - ¿Qué trámite continúa y qué autoridad ejerce cada función hasta su transferencia efectiva?
+  gaps:
+    - id: ley-32757-reglamento
+      description: Contrastar reglamento general, cronograma de transferencia y actos de ejecución cuando se publiquen. Pendiente de revisión especializada.
+      blocksRelease: true
+  checkedAt: 2026-12-22
+  status: prepared
 - id: legal-ds-014-1992-em
   instrumentId: ds-014-1992-em
   primaryTextSourceId: congreso-ley-mineria

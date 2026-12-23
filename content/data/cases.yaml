@@ -532,7 +532,7 @@
   territoryIds: [madre-dios-corredor-minero]
   actorIds: [mineros-mape, federaciones-madre-dios, minem, autoridades-ambientales, gobiernos-subnacionales]
   issueIds: [formalizacion-mape, fiscalizacion-ambiental, competencias-estado, cierre-pasivos]
-  legalInstrumentIds: [ds-018-2017-em, ds-014-1992-em, ley-29325]
+  legalInstrumentIds: [ds-018-2017-em, ds-014-1992-em, ley-29325, ley-32757]
   minerals: [oro]
   timeline:
     - id: madre-dios-formalizacion
@@ -633,6 +633,20 @@
       title: Corte agregado de REINFO vigente en Madre de Dios
       summary: El corte territorial archivado desde la consulta oficial REINFO registra 2,556 inscripciones vigentes en Madre de Dios, sin equivaler a formalización concluida.
       sourceIds: [minem-reinfo-vigente-corte-2026-06-18, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025]
+    - id: madre-dios-ley-32757
+      kind: publication
+      date: 2026-12-18
+      datePrecision: day
+      title: Publicación de la Ley 32757 de la Pequeña Minería y Minería Artesanal
+      summary: La ley fija el cierre del proceso integral para el 31 de diciembre de 2026. La adecuación de 2027 se reserva a quienes tengan inscripción vigente en el REINFO en esa fecha.
+      sourceIds: [peruano-ley-32757]
+    - id: madre-dios-reinfo-2026-12
+      kind: evidence
+      date: 2026-12-22
+      datePrecision: day
+      title: Nuevo corte regional del REINFO
+      summary: El MINEM registra 2,404 inscripciones vigentes en Madre de Dios, 152 menos que el 18 de junio. Los dos totales agregados no permiten atribuir la diferencia a exclusiones, suspensiones o formalizaciones.
+      sourceIds: [minem-reinfo-vigente-corte-2026-12-22, minem-reinfo-vigente-corte-2026-06-18]
   claims:
     - id: madre-dios-hecho-1
       kind: fact
@@ -641,13 +655,13 @@
       verificationStatus: partial
     - id: madre-dios-interpretacion-1
       kind: interpretation
-      text: La inscripción es el punto de entrada al proceso; la formalización concluida exige completar requisitos técnicos, ambientales y administrativos.
-      sourceIds: [minem-reinfo, madre-dios-indigenous-2025, metodologia-observatorio]
+      text: La inscripción en el REINFO por sí sola no acredita formalización concluida. Para evaluar la continuidad en 2027 hay que comprobar el estado al cierre, las coordenadas declaradas y las condiciones de permanencia.
+      sourceIds: [minem-reinfo, madre-dios-indigenous-2025, metodologia-observatorio, peruano-ley-32757]
       verificationStatus: partial
-  cutoffDate: 2026-06-21
-  updatedAt: 2026-06-21
+  cutoffDate: 2026-12-22
+  updatedAt: 2026-12-22
   reviewStatus: documentary
-  reviewNotes: Lectura académica documentada; informalidad, ilegalidad y registro de formalización permanecen diferenciados.
+  reviewNotes: Actualización documental de REINFO y Ley 32757. El registro, la informalidad y la ilegalidad se analizan por separado. Los demás hitos conservan sus fechas de referencia.
 - id: la-oroya
   slug: la-oroya
   name: La Oroya–Doe Run

@@ -71,8 +71,9 @@ test.describe("publicación V2 en escritorio", () => {
     await expect(indicators.locator(".hero-stat-block")).toHaveCount(3);
     await expect(indicators.locator('[data-topic="conflictos"]')).toContainText("61");
     await expect(indicators.locator('[data-topic="conflictos"]')).toContainText("50/11");
-    await expect(indicators.locator('[data-topic="reinfo"]')).toContainText("24,669");
-    await expect(indicators.locator('[data-topic="reinfo"]')).toContainText("2,4%");
+    await expect(indicators.locator('[data-topic="reinfo"]')).toContainText("22,999");
+    await expect(indicators.locator('[data-topic="reinfo"]')).toContainText("31/12/2026");
+    await expect(indicators.getByRole("link", { name: "Ley 32757" })).toHaveAttribute("href", /2585383-1/);
     await expect(indicators.locator('[data-topic="madre-de-dios"]')).toContainText("135,939 ha");
     await expect(indicators.locator('[data-topic="madre-de-dios"]')).toContainText("≈ 190,400 canchas de fútbol");
     await expect(indicators.locator('[data-topic="madre-de-dios"]')).toContainText("2,06 ha/día");
@@ -420,7 +421,8 @@ test.describe("publicación V2 en escritorio", () => {
     await expect(page.locator("main")).not.toContainText(/trazabilidad|aprobación|no prueba|no demuestra|límite probatorio/i);
 
     await page.goto("/normativa");
-    await expect(page.locator(".instrument-table article")).toHaveCount(8);
+    await expect(page.locator(".instrument-table article")).toHaveCount(9);
+    await expect(page.locator("#formalizacion-mape")).toContainText("Ley 32757");
     await expect(page.getByRole("heading", { name: "Las normas cambian; los problemas de aplicación permanecen." })).toBeVisible();
     await expect(page.getByRole("link", { name: /Abrir texto oficial/ }).first()).toHaveAttribute("target", "_blank");
   });
@@ -439,10 +441,30 @@ test.describe("publicación V2 en escritorio", () => {
   test("REINFO expone magnitud, concentración territorial y resultados", async ({ page }) => {
     const response = await page.goto("/reinfo");
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { name: "REINFO: un régimen transitorio que sigue abierto después de más de una década." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Inscribirse, permanecer y formalizarse son momentos distintos." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "REINFO y Ley MAPE. ¿Quién puede continuar en 2027?" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Qué cambia según el estado al 31 de diciembre" })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Cinco departamentos reúnen/ })).toBeVisible();
     await expect(page.locator(".reinfo-data-stats").getByText("inscripciones vigentes", { exact: true })).toBeVisible();
+    await expect(page.locator(".reinfo-data-stats")).toContainText("31,583");
+    await expect(page.locator(".reinfo-data-stats")).toContainText("8,584");
+    await expect(page.locator("#adecuacion")).toContainText("Si la suspensión persiste al cierre");
+    await page.getByText("Suspensión durante 2027 y causales de exclusión").click();
+    await expect(page.locator("#adecuacion details[open]")).toContainText("90 días calendario");
+    await expect(page.locator("#regiones [role=status]")).toContainText("22,999");
+    const search = page.getByLabel("Buscar departamento");
+    await search.fill("Madre de Dios");
+    const matches = page.locator(".reinfo-region-bars li");
+    await expect(matches).toHaveCount(1);
+    await expect(matches).toContainText("2,404");
+    await page.getByLabel("Fecha de consulta").selectOption({ label: "18/06/2026" });
+    await expect(matches).toContainText("2,556");
+    await expect(page.locator("#regiones [role=status]")).toContainText("24,669");
+    await search.fill("Ancash");
+    await expect(matches).toContainText("Áncash");
+    await search.fill("Lima Metropolitana");
+    await expect(matches.locator("div > span")).toHaveText("0");
+    await search.fill("inexistente");
+    await expect(page.locator("#regiones [role=status]")).toContainText("Sin coincidencias");
     await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0);
   });
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadObservatoryData } from "./content";
+import { reinfoTerritorialSnapshotSchema } from "./schemas";
 
 describe("contenido académico", () => {
   it("mantiene los expedientes canónicos trazados", () => {
@@ -165,7 +166,19 @@ describe("contenido académico", () => {
   });
 
   it("reconcilia el corte territorial de inscripciones REINFO vigentes", () => {
-    const snapshot = loadObservatoryData().reinfoTerritorialSnapshots[0];
+    const { reinfoTerritorialSnapshots: cuts } = loadObservatoryData();
+    const snapshot = cuts.find((cut) => cut.cutoffDate === "2026-06-18")!;
+    const december = cuts.find((cut) => cut.cutoffDate === "2026-12-22")!;
+    expect(december.regions).toHaveLength(26);
+    expect(december.regions.map((region) => region.id).sort()).toEqual(snapshot.regions.map((region) => region.id).sort());
+    expect(december.regions.reduce((sum, region) => sum + region.count, 0)).toBe(22999);
+    expect(december.totalRegistered - snapshot.totalRegistered).toBe(-1670);
+    expect(december.national).toMatchObject({ total: 31583, suspended: 8584 });
+    const mismatch = { ...december, national: { ...december.national, suspended: 8585 } };
+    expect(reinfoTerritorialSnapshotSchema.safeParse(mismatch).success).toBe(false);
+    expect(december.sourceId).toBe("minem-reinfo-vigente-corte-2026-12-22");
+    expect(december.regions.find((region) => region.id === "madre-de-dios")?.count).toBe(2404);
+    expect(december.regions.find((region) => region.id === "lima-metropolitana")?.count).toBe(0);
     expect(snapshot.regions.reduce((sum, region) => sum + region.count, 0)).toBe(snapshot.totalRegistered);
     expect(snapshot.totalRegistered).toBe(24669);
     expect(snapshot.sourceId).toBe("minem-reinfo");
@@ -207,7 +220,7 @@ describe("contenido académico", () => {
     expect(snapshot.sourceId).toBe("ingemmet-catastro-minero");
   });
 
-  it("mantiene seis cortes o capas territoriales con fuente primaria y coordenadas como referencia", () => {
+  it("mantiene siete cortes territoriales con fuente primaria y coordenadas como referencia", () => {
     const data = loadObservatoryData();
     const sourceById = new Map(data.sources.map((source) => [source.id, source]));
     const layers = [
@@ -218,7 +231,7 @@ describe("contenido académico", () => {
       ...data.miningConcessionTerritorialSnapshots,
     ];
 
-    expect(layers).toHaveLength(6);
+    expect(layers).toHaveLength(7);
     expect(layers.every((layer) => sourceById.get(layer.sourceId)?.evidenceLevel === "primary")).toBe(true);
     expect(layers.every((layer) => /(referencia|capital|centro urbano principal|no corresponde|no corresponden|no ubica|no se reproducen)/.test(layer.coordinateMethod.toLowerCase()))).toBe(true);
   });

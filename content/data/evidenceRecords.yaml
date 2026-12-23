@@ -2158,3 +2158,39 @@
   summary: La fuente académica aporta una interpretación situada de legalidad, propiedad, participación y alternativas territoriales.
   checkedAt: 2026-07-27
   reviewStatus: reviewed
+- id: ev-law-32757-acceso
+  sourceId: peruano-ley-32757
+  entityType: instrument
+  entityId: ley-32757
+  locator: Artículos 5 y 12.5, primera y segunda disposiciones complementarias transitorias
+  relation: supports
+  summary: El proceso integral termina en 2026. La habilitación temporal en 2027 se condiciona a la vigencia al cierre, a la ubicación declarada sujeta a validación y a la permanencia.
+  checkedAt: 2026-12-22
+  reviewStatus: reviewed
+- id: ev-law-32757-control
+  sourceId: congreso-ley-32757-pdf
+  entityType: instrument
+  entityId: ley-32757
+  locator: Artículo 19.3, finales segunda y tercera, transitorias tercera a sétima y derogatoria única
+  relation: supports
+  summary: El control continúa durante la adecuación. El texto distingue alertas de prueba, regula suspensiones sobrevenidas y prevé la transferencia de funciones.
+  checkedAt: 2026-12-22
+  reviewStatus: reviewed
+- id: ev-madre-dios-reinfo-2026-12
+  sourceId: minem-reinfo-vigente-corte-2026-12-22
+  entityType: timeline
+  entityId: madre-dios-reinfo-2026-12
+  locator: reinfoTerritorialSnapshots.yaml, minem-reinfo-vigente-2026-12-22, región madre-de-dios
+  relation: supports
+  summary: La consulta territorial registra 2404 inscripciones vigentes en Madre de Dios al 22 de diciembre de 2026.
+  checkedAt: 2026-12-22
+  reviewStatus: reviewed
+- id: ev-madre-dios-ley-32757
+  sourceId: peruano-ley-32757
+  entityType: timeline
+  entityId: madre-dios-ley-32757
+  locator: Primera y segunda transitorias y quinta disposición complementaria final de la Ley 32757
+  relation: supports
+  summary: El marco nacional distingue el fin del proceso y la adecuación. Para la MAPE aurífera fija las fechas de eliminación y prohibición del mercurio.
+  checkedAt: 2026-12-22
+  reviewStatus: reviewed

@@ -8,11 +8,19 @@ function cloneData() {
 }
 
 describe("gates de investigación documental V1", () => {
-  it("calcula cobertura, hitos, perspectivas y ocho paquetes normativos", () => {
+  it("calcula cobertura, hitos, perspectivas y nueve paquetes normativos", () => {
     const result = evaluateResearchReadiness(cloneData());
     expect(result.metrics.casesMeetingMilestoneTarget).toBe(13);
     expect(result.metrics.caseResearchReady).toBe(13);
-    expect(result.metrics.normativePacketReady).toBe(8);
+    expect(result.metrics.normativePacketReady).toBe(9);
+    const data = loadObservatoryData();
+    expect(data.legalResearchPackets.find((item) => item.instrumentId === "ley-32757")).toMatchObject({
+      primaryTextSourceId: "peruano-ley-32757",
+      status: "prepared",
+    });
+    expect(data.instruments.find((item) => item.id === "ley-32757")).toMatchObject({
+      publishedAt: "2026-12-18", status: "documented", documentaryStatus: "source-reviewed",
+    });
     expect(result.metrics.perspectiveCoverage).toBe(13);
     expect(result.metrics.unresolvedHiddenConflicts).toBe(0);
     expect(result.metrics.contextualOnlyClaims).toBe(0);

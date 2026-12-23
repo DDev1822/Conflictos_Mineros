@@ -3,12 +3,10 @@
 import { useMemo, useState } from "react";
 import type { ReinfoTerritorialSnapshot } from "@/lib/schemas";
 
-type Region = ReinfoTerritorialSnapshot["regions"][number];
+type Props = { cuts: ReinfoTerritorialSnapshot[] };
 
-type Props = {
-  regions: Region[];
-  total: number;
-};
+const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const cutLabel = (cut: ReinfoTerritorialSnapshot) => cut.cutoffDate.split("-").reverse().join("/");
 
 const numberFormatter = new Intl.NumberFormat("es-PE");
 const percentFormatter = new Intl.NumberFormat("es-PE", {
@@ -16,14 +14,17 @@ const percentFormatter = new Intl.NumberFormat("es-PE", {
   maximumFractionDigits: 1,
 });
 
-export function ReinfoRegionalExplorer({ regions, total }: Props) {
+export function ReinfoRegionalExplorer({ cuts }: Props) {
+  const [cutId, setCutId] = useState(cuts[0].id);
+  const cut = cuts.find((entry) => entry.id === cutId) ?? cuts[0];
+  const { regions, totalRegistered: total } = cut;
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"count" | "name">("count");
   const [showAll, setShowAll] = useState(false);
 
   const visibleRegions = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase("es");
-    const filtered = regions.filter((region) => region.count > 0 && region.name.toLocaleLowerCase("es").includes(normalized));
+    const normalized = normalize(query);
+    const filtered = regions.filter((region) => normalize(region.name).includes(normalized));
     const sorted = [...filtered].sort((a, b) => (
       sort === "count"
         ? b.count - a.count || a.name.localeCompare(b.name, "es")
@@ -38,14 +39,20 @@ export function ReinfoRegionalExplorer({ regions, total }: Props) {
     <section className="reinfo-regional-explorer" aria-labelledby="reinfo-regional-heading">
       <div className="section-heading">
         <p className="eyebrow">Distribución departamental</p>
-        <h2 id="reinfo-regional-heading">Dónde se concentra el REINFO vigente</h2>
+        <h2 id="reinfo-regional-heading">Inscripciones vigentes por departamento</h2>
         <p>
-          Busca un departamento, ordena la lista o abre el conjunto completo. La barra compara inscripciones vigentes
-          dentro del corte nacional.
+          Cambia la fecha para comparar las consultas del MINEM. Las barras se ajustan al mayor valor del corte elegido.
+          El formulario separa Callao y ofrece Lima Metropolitana como opción adicional.
         </p>
       </div>
 
       <div className="reinfo-explorer-controls">
+        <label>
+          Fecha de consulta
+          <select value={cut.id} onChange={(event) => setCutId(event.target.value)}>
+            {cuts.map((entry) => <option key={entry.id} value={entry.id}>{cutLabel(entry)}</option>)}
+          </select>
+        </label>
         <label>
           Buscar departamento
           <input
@@ -64,6 +71,10 @@ export function ReinfoRegionalExplorer({ regions, total }: Props) {
         </label>
       </div>
 
+      <p role="status">
+        Nacional al {cutLabel(cut)} · <strong>{numberFormatter.format(total)} inscripciones vigentes</strong>
+        {visibleRegions.length === 0 && " · Sin coincidencias. Prueba con otro nombre."}
+      </p>
       <ol className="reinfo-region-bars">
         {visibleRegions.map((region) => (
           <li key={region.id}>
@@ -79,9 +90,9 @@ export function ReinfoRegionalExplorer({ regions, total }: Props) {
         ))}
       </ol>
 
-      {!query && regions.filter((region) => region.count > 0).length > 10 && (
+      {!query.trim() && regions.length > 10 && (
         <button type="button" onClick={() => setShowAll((value) => !value)}>
-          {showAll ? "Mostrar los diez principales" : "Mostrar todos los departamentos"}
+          {showAll ? "Mostrar los diez principales" : "Mostrar todos los ámbitos"}
         </button>
       )}
     </section>

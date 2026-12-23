@@ -316,7 +316,7 @@ const focusDetails: Record<GraphFocus, FocusDetail> = {
     evidenceTitle: "Componentes", evidenceItems: ["frentes aluviales y filonianos", "REINFO y proceso de formalización", "rutas, plantas y comercialización"],
     disputeTitle: "Puntos críticos", disputeItems: ["violencia organizada en Pataz", "deforestación y mercurio en Madre de Dios", "baja salida hacia la formalidad"],
     nextStep: "Compara REINFO, Pataz, Madre de Dios y la cadena económica del oro.",
-    sourceIds: ["minem-reinfo", "minem-reinfo-vigente-corte-2026-06-18", "pcm-operativos-mineria-ilegal-2026"],
+    sourceIds: ["peruano-ley-32757", "pcm-operativos-mineria-ilegal-2026"],
     issueIds: ["formalizacion-mape", "competencias-estado"], actorIds: ["mineros-mape", "minem", "gobiernos-subnacionales"],
     routeLinks: [
       { label: "Abrir REINFO", href: "/reinfo", description: "Resultados y distribución regional." },
@@ -355,14 +355,14 @@ const focusDetails: Record<GraphFocus, FocusDetail> = {
     routeLinks: [{ label: "Comparar compromisos", href: "/compromisos", description: "Responsables, situación y resultados." }, { label: "Ver Las Bambas", href: "/conflictos/las-bambas", description: "Corredor, comunidades y acuerdos." }],
   },
   reinfo: {
-    kicker: "Formalización minera", title: "REINFO",
-    summary: "Muestra cuántas inscripciones siguen vigentes, dónde se concentran y cuántas personas culminaron la formalización.",
-    evidenceTitle: "Indicadores", evidenceItems: ["inscripciones vigentes por departamento", "exclusiones de 2025", "formalizaciones acumuladas"],
-    disputeTitle: "Problemas centrales", disputeItems: ["2,4% de formalización acumulada informada", "prórrogas sucesivas", "ubicación real pendiente de sinceramiento"],
-    nextStep: "Explora los departamentos y compara la permanencia registral con los resultados.",
-    sourceIds: ["minem-reinfo", "minem-reinfo-vigente-corte-2026-06-18", "pcm-reinfo-formalizacion-2025", "bcrp-memoria-2025-reinfo"],
+    kicker: "Ley 32757 · Pequeña minería y minería artesanal", title: "REINFO",
+    summary: "El proceso integral termina el 31 de diciembre de 2026. Quienes tengan inscripción vigente al cierre podrán continuar en 2027 bajo las condiciones de la adecuación.",
+    evidenceTitle: "Indicadores", evidenceItems: ["vigentes por departamento y fecha", "exclusiones de 2025", "formalizaciones acumuladas"],
+    disputeTitle: "Qué contrastar", disputeItems: ["estado registral al cierre", "validación de coordenadas", "autorización de inicio o reinicio"],
+    nextStep: "Compara las fechas de consulta y revisa los requisitos de permanencia en 2027.",
+    sourceIds: ["peruano-ley-32757", "pcm-reinfo-formalizacion-2025", "bcrp-memoria-2025-reinfo"],
     issueIds: ["formalizacion-mape"],
-    routeLinks: [{ label: "Abrir REINFO", href: "/reinfo", description: "Cifras, explorador regional e historia reciente." }],
+    routeLinks: [{ label: "Abrir REINFO", href: "/reinfo", description: "Adecuación de 2027 y comparación territorial." }],
   },
   fiscalizacion: {
     kicker: "Capacidad estatal", title: "Fiscalización",
@@ -449,6 +449,7 @@ const focusAliases: Record<string, GraphFocus> = {
   "expediente-unico-trazable": "matriz-documental",
   "monitoreo-participativo-cuenca": "evidencia-ambiental",
   "registro-acuerdos-publico": "actores-acuerdos",
+  "ley-32757": "reinfo",
   "ds-018-2017-em": "reinfo",
 };
 
@@ -764,7 +765,7 @@ function buildFocusMetrics(
   if (focus === "reinfo") {
     return [
       { label: "REINFO vigente", value: formatNumber(latestReinfoSnapshot?.totalRegistered), note: `consulta ${formatDate(latestReinfoSnapshot?.accessedAt)}` },
-      { label: "Regiones", value: formatNumber(latestReinfoSnapshot?.regions.length), note: "agregación territorial, no ubicación exacta" },
+      { label: "Ámbitos con vigentes", value: formatNumber(latestReinfoSnapshot?.regions.filter((region) => region.count > 0).length), note: "incluye Callao, sin ubicar labores" },
       { label: "Fuente oficial", value: formatNumber(activeSources.filter((source) => source.type === "official").length), note: "MINEM y documentos vinculados" },
       ...base,
     ];
@@ -847,6 +848,7 @@ export function RelationshipExplorer({ data }: { data: ObservatoryData }) {
   const activeDetail = focusDetails[focus];
   const activeMatrixDocuments = useMemo(() => getMatrixReferences(focus, data), [data, focus]);
   const activeSourceIds = uniqueValues([
+    ...((focus === "reinfo" || focus === "mineria-ilegal-informal") && latestReinfoSnapshot ? [latestReinfoSnapshot.sourceId] : []),
     ...activeDetail.sourceIds,
     ...activeMatrixDocuments.filter((item) => item.status === "canonical-source").map((item) => item.sourceId),
   ]);

@@ -19,7 +19,7 @@ export default function MethodologyPage() {
   if (!snapshot || !selection) throw new Error("No existe un corte público de conflictos sociales mineros");
   const reinfo = [...data.reinfoTerritorialSnapshots].sort((a, b) => b.cutoffDate.localeCompare(a.cutoffDate))[0];
   const conflictSource = data.sources.find((source) => source.id === snapshot.sourceId);
-  const reinfoSource = data.sources.find((source) => source.id === "minem-reinfo-vigente-corte-2026-06-18");
+  const reinfoSource = data.sources.find((source) => source.id === reinfo.sourceId);
   const mapLayers = [
     ["Conflictos sociales mineros", `${selection.totalRegistered} casos: ${selection.active} activos y ${selection.latent} latentes`, "Defensoría del Pueblo"],
     ["REINFO", `${reinfo.totalRegistered.toLocaleString("es-PE")} inscripciones vigentes por departamento`, "MINEM"],
@@ -60,7 +60,7 @@ export default function MethodologyPage() {
             </p>
             <div className="method-contract-grid">
               <article><Rows size={24} /><h3>Conflictos</h3><p>Se seleccionan del reporte mensual de la Defensoría los casos vinculados expresamente con actividad minera.</p>{conflictSource && <a href={conflictSource.url} target="_blank" rel="noreferrer">Abrir reporte nacional</a>}</article>
-              <article><SlidersHorizontal size={24} /><h3>REINFO</h3><p>Se suman las inscripciones vigentes del corte departamental y se calcula la participación de cada región sobre el total.</p>{reinfoSource && <a href={reinfoSource.url} target="_blank" rel="noreferrer">Abrir corte REINFO</a>}</article>
+              <article><SlidersHorizontal size={24} /><h3>REINFO</h3><p>Se compara la suma de las 26 opciones territoriales con los totales nacionales al inicio y al final de la consulta. Se conservan únicamente agregados.</p>{reinfoSource && <a href={reinfoSource.url} target="_blank" rel="noreferrer">Consultar registro dinámico</a>}</article>
               <article><MapTrifold size={24} /><h3>Territorio</h3><p>Cuando la fuente solo identifica una región, el observatorio muestra un agregado regional y evita simular coordenadas exactas.</p></article>
             </div>
           </section>
@@ -70,7 +70,7 @@ export default function MethodologyPage() {
             <div className="method-contract-list">
               <div><strong>Activo / latente</strong><span>Estados usados por la Defensoría para conflictos sociales.</span></div>
               <div><strong>Formal / informal / ilegal</strong><span>Categorías distintas por autorización y situación dentro del proceso.</span></div>
-              <div><strong>Inscrito / suspendido / excluido / formalizado</strong><span>Momentos diferentes dentro o fuera del REINFO.</span></div>
+              <div><strong>Vigencia, adecuación y autorización</strong><span>Solo el estado vigente al 31 de diciembre de 2026 da acceso a la adecuación de 2027. Un corte anterior no acredita el estado al cierre.</span></div>
               <div><strong>Hecho / lectura / alternativa</strong><span>Separa información observable, interpretación analítica y propuesta.</span></div>
             </div>
           </section>
@@ -100,10 +100,9 @@ export default function MethodologyPage() {
           <section id="actualizacion">
             <h2>Frecuencia de actualización</h2>
             <p>
-              Conflictos sociales se actualizan con cada reporte mensual incorporado. REINFO cambia cuando MINEM publica un nuevo
-              corte. Las capas administrativas y la deforestación conservan la fecha específica del último conjunto incorporado.
+              Conflictos sociales se actualizan con cada reporte mensual incorporado. Para el REINFO se registra la fecha de consulta del padrón dinámico del MINEM. Las capas administrativas y la deforestación conservan la fecha específica del último conjunto incorporado.
             </p>
-            <p>Las cifras antiguas no se sobrescriben: cada corte queda disponible para comparar cambios en el tiempo.</p>
+            <p>En el <Link href="/reinfo#regiones"><u>comparador REINFO</u></Link> se conservan los cortes históricos. La variación neta de inscripciones no identifica sus causas ni equivale a un flujo de formalizaciones.</p>
             <Link className="method-next-link" href="/mapa">Abrir mapa y comparar capas <ArrowRight /></Link>
           </section>
         </div>

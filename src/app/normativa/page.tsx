@@ -55,6 +55,7 @@ export default function NormsPage() {
             <div>
               <h3>{issue.name}</h3><p>{issue.summary}</p>
               <div className="issue-source-links">
+                {issue.id === "formalizacion-mape" && <Link href="/reinfo#adecuacion">Ver estados y plazos de la Ley 32757</Link>}
                 {issue.sourceIds.map((sourceId) => {
                   const source = sourceById.get(sourceId);
                   return source ? <a key={source.id} href={source.url} target="_blank" rel="noreferrer">{source.institution}<ArrowSquareOut size={12} /></a> : null;

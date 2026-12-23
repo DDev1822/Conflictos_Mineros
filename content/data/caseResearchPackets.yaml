@@ -329,17 +329,17 @@
   caseId: madre-de-dios
   depth: deep
   substantiveMilestoneTarget: 8
-  cutoffDate: 2026-06-21
-  currentStatusSummary: La formalización sigue abierta y convive con minería informal e ilegal diferenciadas; el corte REINFO archivado registra 2,556 inscripciones vigentes en Madre de Dios al 18 de junio de 2026, y existen controles oficiales de trazabilidad/comercialización y fiscalización, sin acreditar una cadena de custodia completa del oro regional.
-  sourceIds: [dl-1105-formalizacion, minem-reinfo, minem-reinfo-vigente-corte-2026-06-18, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, madre-dios-formalizacion-2018, madre-dios-formalizados-2020, fenamad-mercurio-2022, madre-dios-trazabilidad-minem-2023, minem-recpo-oro-2026, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, pcm-operativos-mineria-ilegal-2025, pcm-estrategia-mineria-ilegal-2025, maap-196-madre-dios, cooperaccion-madre-dios-2024, madre-dios-mesa-2025, madre-dios-cierre-formalizacion-2025, madre-dios-indigenous-2025]
+  cutoffDate: 2026-12-22
+  currentStatusSummary: Madre de Dios pasó de 2,556 inscripciones vigentes en el REINFO el 18 de junio a 2,404 el 22 de diciembre de 2026. La Ley 32757 exige vigencia al 31 de diciembre para acceder a la adecuación de 2027. El corte disponible aún no permite determinar cuántas inscripciones cumplirán esa condición. Los controles comerciales documentados tampoco acreditan la trazabilidad de todo el oro regional.
+  sourceIds: [dl-1105-formalizacion, minem-reinfo, minem-reinfo-vigente-corte-2026-06-18, minem-reinfo-vigente-corte-2026-12-22, peruano-ley-32757, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, madre-dios-formalizacion-2018, madre-dios-formalizados-2020, fenamad-mercurio-2022, madre-dios-trazabilidad-minem-2023, minem-recpo-oro-2026, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, pcm-operativos-mineria-ilegal-2025, pcm-estrategia-mineria-ilegal-2025, maap-196-madre-dios, cooperaccion-madre-dios-2024, madre-dios-mesa-2025, madre-dios-cierre-formalizacion-2025, madre-dios-indigenous-2025]
   directActorSourceIds: [fenamad-mercurio-2022, madre-dios-trazabilidad-minem-2023, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, pcm-operativos-mineria-ilegal-2025, madre-dios-mesa-2025]
   actorPositions:
     - actor: FENAMAD y pueblos indígenas
       position: La federación exige visibilizar riesgos del mercurio y afectaciones a pueblos indígenas de la región.
       sourceIds: [fenamad-mercurio-2022]
     - actor: Pequeños mineros y Estado
-      position: Representantes mineros y MINEM acuerdan coordinar acciones para culminar procesos de formalización; el Estado registra un corte vigente de REINFO y una depuración nacional de inscripciones suspendidas.
-      sourceIds: [minem-reinfo-vigente-corte-2026-06-18, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, madre-dios-mesa-2025, madre-dios-cierre-formalizacion-2025]
+      position: Representantes mineros y MINEM acordaron en 2025 coordinar acciones para culminar la formalización. Los cortes regionales de 2026 deben leerse por separado de la depuración nacional de inscripciones suspendidas en 2025.
+      sourceIds: [minem-reinfo-vigente-corte-2026-06-18, minem-reinfo-vigente-corte-2026-12-22, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, madre-dios-mesa-2025, madre-dios-cierre-formalizacion-2025]
     - actor: Estado fiscalizador y de control comercial
       position: MINEM, SUNAT, Ministerio Público, SERNANP y PCM registran herramientas, registros y operativos sobre comercialización, procedencia del oro y minería ilegal; esos controles no prueban trazabilidad total ni resultado judicial final.
       sourceIds: [madre-dios-trazabilidad-minem-2023, minem-recpo-oro-2026, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, pcm-operativos-mineria-ilegal-2025, pcm-estrategia-mineria-ilegal-2025]
@@ -348,17 +348,17 @@
       sourceIds: [maap-196-madre-dios, cooperaccion-madre-dios-2024]
   contradictions:
     - id: madre-dios-registro-formalizacion
-      description: El corte registral vigente, la depuración nacional de inscripciones, controles de origen del oro y casos puntuales de formalización coexisten con reclamos por actividades ilegales y afectaciones territoriales.
-      sourceIds: [minem-reinfo-vigente-corte-2026-06-18, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, madre-dios-formalizados-2020, fenamad-mercurio-2022, cooperaccion-madre-dios-2024]
+      description: Los cortes registrales de junio y diciembre, la depuración nacional de inscripciones, controles de origen del oro y casos puntuales de formalización coexisten con reclamos por actividades ilegales y afectaciones territoriales.
+      sourceIds: [minem-reinfo-vigente-corte-2026-06-18, minem-reinfo-vigente-corte-2026-12-22, minem-rd-0004-2025-reinfo-exclusiones, minem-comunicado-reinfo-2025, sunat-oro-sin-origen-2025, mpfn-oro-reinfo-recpo-2026, sernanp-operativo-tambopata-2025, madre-dios-formalizados-2020, fenamad-mercurio-2022, cooperaccion-madre-dios-2024]
       status: open
   scopeQuestions:
-    - ¿Qué efecto administrativo documentado tiene REINFO y qué supuestos determinan exclusión, suspensión o culminación?
+    - ¿Qué prueba acredita la vigencia al 31 de diciembre de 2026 y cómo se verifica la continuidad temporal en las coordenadas declaradas durante la adecuación?
     - ¿Cómo deben diferenciarse documentalmente minería informal, ilegal y actividad en proceso de formalización en la interfaz?
     - ¿Cómo debe tratarse un corte agregado regional cuando la consulta oficial no publica historial individual ni conteo regional de exclusiones?
     - ¿Qué valor probatorio tienen RECPO, controles SUNAT, acciones del Ministerio Público y operativos ambientales para acreditar o descartar origen legal del oro?
   gaps:
     - id: madre-dios-reinfo-corte
-      description: "Corte agregado archivado al 18 de junio de 2026 integrado: 2,556 inscripciones vigentes en Madre de Dios, con contexto oficial de depuración nacional; no incluye datos personales ni historial individual."
+      description: "Corte agregado regional del 22 de diciembre de 2026 integrado. La diferencia de 152 inscripciones respecto de junio es neta. Falta el corte del 31 de diciembre y no se dispone del historial individual de altas o bajas."
       blocksRelease: false
     - id: madre-dios-trazabilidad
       description: "Fuentes primarias integradas sobre trazabilidad/comercialización y fiscalización: herramienta MINEM, RECPO, control SUNAT de oro sin origen acreditado, caso MPFN sobre REINFO/RECPO, operativo SERNANP en Tambopata y balances PCM; queda pendiente lectura documental sobre valor probatorio y alcance."

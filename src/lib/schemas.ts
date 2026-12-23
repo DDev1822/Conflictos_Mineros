@@ -384,11 +384,19 @@ export const reinfoTerritorialSnapshotSchema = z.object({
   sourceId: id,
   status: z.literal("vigente"),
   totalRegistered: z.number().int().positive(),
+  national: z.object({
+    total: z.number().int().positive(),
+    suspended: z.number().int().nonnegative(),
+    timePeru: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  }).optional(),
   regions: z.array(reinfoTerritorialRegionSchema).min(1),
   coordinateMethod: z.string().min(20),
   notes: z.string().min(30),
 }).superRefine((snapshot, ctx) => {
   const regionalTotal = snapshot.regions.reduce((sum, region) => sum + region.count, 0);
+  if (snapshot.national && snapshot.totalRegistered + snapshot.national.suspended !== snapshot.national.total) {
+    ctx.addIssue({ code: "custom", path: ["national"], message: "La suma de vigentes y suspendidos difiere del total nacional del REINFO" });
+  }
   if (regionalTotal !== snapshot.totalRegistered) {
     ctx.addIssue({ code: "custom", path: ["regions"], message: "La distribución territorial del REINFO no reconcilia con el total consultado" });
   }

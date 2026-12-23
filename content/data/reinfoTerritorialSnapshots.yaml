@@ -34,3 +34,40 @@
     - { id: tumbes, name: Tumbes, coordinates: [-3.5669, -80.4515], count: 28 }
     - { id: ucayali, name: Ucayali, coordinates: [-8.3791, -74.5539], count: 6 }
     - { id: lima-metropolitana, name: Lima Metropolitana, coordinates: [-12.0464, -77.0428], count: 0 }
+- id: minem-reinfo-vigente-2026-12-22
+  title: Inscripciones vigentes en el REINFO por ámbito territorial al 22 de diciembre de 2026
+  cutoffDate: 2026-12-22
+  accessedAt: 2026-12-22
+  sourceId: minem-reinfo-vigente-corte-2026-12-22
+  status: vigente
+  totalRegistered: 22999
+  national: { total: 31583, suspended: 8584, timePeru: "21:13" }
+  coordinateMethod: Referencia urbana de cada ámbito del corte de junio. El punto no corresponde a la ubicación de las labores.
+  notes: Consulta pública del MINEM entre las 21:12 y las 21:13 de Perú. La suma de las 26 opciones del filtro territorial, incluida Lima Metropolitana con cero, coincide con el total nacional al abrir y cerrar la consulta de vigentes. No identifica personas únicas, autorizaciones ni beneficiarios de 2027.
+  regions:
+    - { id: amazonas, name: Amazonas, coordinates: [-6.2317, -77.869], count: 61 }
+    - { id: ancash, name: Áncash, coordinates: [-9.5278, -77.5278], count: 914 }
+    - { id: apurimac, name: Apurímac, coordinates: [-13.6339, -72.8814], count: 2149 }
+    - { id: arequipa, name: Arequipa, coordinates: [-16.409, -71.5375], count: 4548 }
+    - { id: ayacucho, name: Ayacucho, coordinates: [-13.1631, -74.2236], count: 1575 }
+    - { id: cajamarca, name: Cajamarca, coordinates: [-7.1617, -78.5128], count: 425 }
+    - { id: callao, name: Callao, coordinates: [-12.0566, -77.1181], count: 9 }
+    - { id: cusco, name: Cusco, coordinates: [-13.5319, -71.9675], count: 963 }
+    - { id: huancavelica, name: Huancavelica, coordinates: [-12.7864, -74.9764], count: 440 }
+    - { id: huanuco, name: Huánuco, coordinates: [-9.9298, -76.2422], count: 266 }
+    - { id: ica, name: Ica, coordinates: [-14.0678, -75.7286], count: 592 }
+    - { id: junin, name: Junín, coordinates: [-12.0651, -75.2049], count: 326 }
+    - { id: la-libertad, name: La Libertad, coordinates: [-8.1116, -79.0287], count: 2344 }
+    - { id: lambayeque, name: Lambayeque, coordinates: [-6.7714, -79.84], count: 85 }
+    - { id: lima, name: Lima, coordinates: [-11.1067, -77.605], count: 651 }
+    - { id: loreto, name: Loreto, coordinates: [-3.7437, -73.2516], count: 42 }
+    - { id: madre-de-dios, name: Madre de Dios, coordinates: [-12.5933, -69.1891], count: 2404 }
+    - { id: moquegua, name: Moquegua, coordinates: [-17.193, -70.935], count: 61 }
+    - { id: pasco, name: Pasco, coordinates: [-10.6867, -76.256], count: 213 }
+    - { id: piura, name: Piura, coordinates: [-5.1945, -80.6328], count: 379 }
+    - { id: puno, name: Puno, coordinates: [-15.8402, -70.0219], count: 4426 }
+    - { id: san-martin, name: San Martín, coordinates: [-6.0342, -76.9717], count: 19 }
+    - { id: tacna, name: Tacna, coordinates: [-18.0147, -70.253], count: 85 }
+    - { id: tumbes, name: Tumbes, coordinates: [-3.5669, -80.4515], count: 16 }
+    - { id: ucayali, name: Ucayali, coordinates: [-8.3791, -74.5539], count: 6 }
+    - { id: lima-metropolitana, name: Lima Metropolitana, coordinates: [-12.0464, -77.0428], count: 0 }

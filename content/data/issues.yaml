@@ -1,8 +1,8 @@
 - id: formalizacion-mape
   name: Formalización de la MAPE y REINFO
-  summary: Superposición entre régimen transitorio, incentivos de formalización, control del origen mineral y capacidad estatal de fiscalización.
+  summary: La Ley 32757 cierra el proceso integral el 31 de diciembre de 2026. Solo una inscripción vigente ese día da acceso a la adecuación de 2027. El régimen permanente exige autorización de inicio o reinicio.
   status: active-debate
-  sourceIds: [minem-reinfo, minem-normas]
+  sourceIds: [peruano-ley-32757, minem-reinfo-vigente-corte-2026-12-22]
 - id: concesion-superficie
   name: Concesión minera, superficie y ordenamiento territorial
   summary: Tensiones entre derechos sobre recursos del subsuelo, acceso a superficie, usos previos y decisiones territoriales.
