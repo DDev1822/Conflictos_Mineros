@@ -42,7 +42,7 @@ export default function MethodologyPage() {
 
       <section className="method-stats" aria-label="Universos principales">
         <article><strong>{selection.totalRegistered}</strong><span>conflictos sociales mineros</span><small>Reporte {snapshot.reportNumber} · {formatDate(snapshot.cutoffDate)}</small></article>
-        <article><strong>{reinfo.totalRegistered.toLocaleString("es-PE")}</strong><span>inscripciones REINFO</span><small>Corte {formatDate(reinfo.cutoffDate)}</small></article>
+        <article><strong>{reinfo.totalRegistered.toLocaleString("es-PE")}</strong><span>inscripciones vigentes en el REINFO</span><small>Corte {formatDate(reinfo.cutoffDate)}</small></article>
         <article><strong>{publicCases.length}</strong><span>casos desarrollados</span><small>Historias de alcance nacional y territorial.</small></article>
         <article><strong>{data.academicResearch.length}</strong><span>investigaciones académicas</span><small>Tesis y estudios conectados por tema y región.</small></article>
       </section>
@@ -58,7 +58,7 @@ export default function MethodologyPage() {
               Un conflicto social es un proceso colectivo; una inscripción REINFO corresponde a una persona natural o jurídica;
               una planta es una instalación autorizada; una concesión es un derecho minero. El mapa permite compararlos, pero no los convierte en la misma unidad.
             </p>
-            <div className="method-contract-grid">
+            <div id="fuentes" className="method-contract-grid">
               <article><Rows size={24} /><h3>Conflictos</h3><p>Se seleccionan del reporte mensual de la Defensoría los casos vinculados expresamente con actividad minera.</p>{conflictSource && <a href={conflictSource.url} target="_blank" rel="noreferrer">Abrir reporte nacional</a>}</article>
               <article><SlidersHorizontal size={24} /><h3>REINFO</h3><p>Se compara la suma de las 26 opciones territoriales con los totales nacionales al inicio y al final de la consulta. Se conservan únicamente agregados.</p>{reinfoSource && <a href={reinfoSource.url} target="_blank" rel="noreferrer">Consultar registro dinámico</a>}</article>
               <article><MapTrifold size={24} /><h3>Territorio</h3><p>Cuando la fuente solo identifica una región, el observatorio muestra un agregado regional y evita simular coordenadas exactas.</p></article>
@@ -67,7 +67,7 @@ export default function MethodologyPage() {
 
           <section id="clasificacion">
             <h2>Clasificaciones que se mantienen separadas</h2>
-            <div className="method-contract-list">
+            <div id="principios" className="method-contract-list">
               <div><strong>Activo / latente</strong><span>Estados usados por la Defensoría para conflictos sociales.</span></div>
               <div><strong>Formal / informal / ilegal</strong><span>Categorías distintas por autorización y situación dentro del proceso.</span></div>
               <div><strong>Vigencia, adecuación y autorización</strong><span>Solo el estado vigente al 31 de diciembre de 2026 da acceso a la adecuación de 2027. Un corte anterior no acredita el estado al cierre.</span></div>

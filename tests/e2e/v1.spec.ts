@@ -263,6 +263,21 @@ test.describe("publicación V2 en escritorio", () => {
     await expect(page.locator("#timeline-year-2026")).toBeVisible();
   });
 
+  test("Relaciones abre las fuentes y los principios de Metodología", async ({ page }) => {
+    for (const [tipo, ancla, contenido] of [
+      ["route", "fuentes", "Consultar registro dinámico"],
+      ["alternative", "principios", "Hecho / lectura / alternativa"],
+    ]) {
+      await page.goto("/explorar");
+      await page.getByLabel("Tipo de entidad").selectOption(tipo);
+      await page.locator(`.result-list a[href$="#${ancla}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`/metodologia/?#${ancla}$`));
+      const destino = page.locator(`#${ancla}`);
+      await expect(destino).toContainText(contenido);
+      await expect(destino).toBeInViewport();
+    }
+  });
+
   test("metodología explica universos, clasificaciones y cálculos", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Conflictos mineros del Perú: análisis académico, territorial y relacional." })).toBeVisible();

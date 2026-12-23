@@ -917,7 +917,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 520; line-height: 1.05; }
 .method-layout { display: grid; grid-template-columns: 210px minmax(0, 750px); gap: 75px; align-items: start; }
 .method-layout > nav { position: sticky; top: 100px; border-top: 1px solid var(--ink); }
 .method-layout > nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); }
-.long-form section { margin-bottom: 70px; scroll-margin-top: 100px; }
+.long-form section { margin-bottom: 70px; }
+.long-form section, .method-layout #fuentes, .method-layout #principios { scroll-margin-top: 100px; }
 .long-form h2 { font-size: 2.7rem; }
 .long-form p, .long-form li, .long-form dd { color: #46585f; }
 .method-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: -14px 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
